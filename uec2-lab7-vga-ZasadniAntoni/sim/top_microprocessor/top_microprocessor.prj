@@ -1,0 +1,30 @@
+# Copyright (C) 2025  AGH University of Science and Technology
+# MTM UEC2
+# Author: Piotr Kaczmarczyk
+#
+# Description:
+# List of files defining the modules used during the test.
+# Specify the file paths relative to THIS file.
+# For syntax detail see AMD Xilinx UG 900:
+# https://docs.xilinx.com/r/en-US/ug900-vivado-logic-simulation/Project-File-.prj-Syntax
+
+
+sv work ../../rtl/microprocessor_pkg.sv \
+        ../../rtl/top_microprocessor.sv \
+        ../../fpga/rtl/top_vga_basys3.sv \
+        ../common/tiff_writer.sv \
+        top_microprocessor_tb.sv
+
+# compile glbl module - required for IP simulation
+verilog work ../../rtl/lab7_files/regfile.v \
+    ../../rtl/lab7_files/mux2.v \
+    ../../rtl/lab7_files/micro.v \
+    ../../rtl/lab7_files/micro_test.v \
+    ../../rtl/lab7_files/imem.v \
+    ../../rtl/lab7_files/flopr.v \
+    ../../rtl/lab7_files/flopenr.v \
+    ../../rtl/lab7_files/decode.v \
+    ../../rtl/lab7_files/control_unit.v \
+    ../../rtl/lab7_files/branch_ctl.v \
+    ../../rtl/lab7_files/alu.v \
+    ../../rtl/lab7_files/adder.v \

@@ -1,0 +1,34 @@
+## <- lines commented like this are for led_three
+## LDA R4, 0x03
+NOP
+NOP
+LDB R3, 0xFF
+LDA R3, 0xFF
+//led on
+LDA R0, 0x01
+//wait for delay to pass
+LDB R2, 0x01    //500*1ms
+LDA R2, 0xF4
+LDB R1, 0xC3    //1ms
+LDA R1, 0x50
+ADD R1, R1, R3
+BN1 0xFF
+ADD R2, R2, R3
+BN1 0xFB
+//led off
+LDA R0, 0x00
+//wait for delay to pass
+LDB R2, 0x01    //500*1ms
+LDA R2, 0xF4
+LDB R1, 0xC3    //1ms
+LDA R1, 0x50
+ADD R1, R1, R3
+BN1 0xFF
+ADD R2, R2, R3
+BN1 0xFB
+//get back to the begining of the program
+BR 0xEC
+## ^ instead of line above ^
+## ADD R4, R4, R3
+## BN1 0xEB
+## BR 0x00
